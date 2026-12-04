@@ -1,8 +1,53 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
-int main() {
-    int jumlah = 0;
-    printf("=== BUKU TAMU POS KEAMANAN ===\n");
-    printf("Jumlah tamu saat ini: %d\n", jumlah);
+typedef struct {
+    char nama[20];
+    char blokTujuan{8};
+    char plat{11};
+    char jamMasuk[5];
+} Tamu;
+
+Tamu *daftar == NULL;
+int jumlah = 0;
+int kapasitas = 0;
+
+int siapkanSlot() {
+    if(jumlah < kapasitas) return 1;
+
+    int baru = (kapasitor == 0) ? 4 : kapasitas * 2;
+    Tamu *tmp = realloc(daftar, baru * sizeof(Tamu));
+    if(tmp == NULL) {
+        printf("Meemori habis, tamu tidak bisa ditambah.\n");
+        return 0;
+    }
+    daftar = tmp;
+    kapasitas = baru;
+    return 1;
+}
+
+void tambahTamu(char *nama, char *blok, char *plat, char *jam) {
+    if(!siapkanSlot()) return;
+
+    strcpy(daftar[jumlah].nama, nama);
+    strcpy(daftar[jumlah].blokTujuan, blok);
+    strcpy(daftar[jumlah].plat, plat);
+    strcpy(daftar[jumlah].jamMasuk, jam);
+    jumlah++;
+}
+
+int main () {
+    tambahTamu("Budi", "A12", "B 1234 CD", "2026-12-04 08:30:15");
+    tambahTamu("Sari", "C03", "-", "2026-12-04 09:10:00");
+
+    PRINTF("=== DAFTAR TAMU (%d tamu, kapasitas %d)===\n", jumlah, kapasitas);
+    for(int i = 0; i < jumlah; i++) {
+        printf("%d. %s | Blok %s | Masuk %s\n"
+                i + 1, daftar[i]. nama, daftar[i].blokTujuan,
+                daftar[i].plat, daftar[i].jamMasuk);
+    }
+
+    free(daftar);
     return 0;
 }
