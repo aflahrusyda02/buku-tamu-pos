@@ -48,7 +48,7 @@ void tampilkanTamu() {
         return;
     }for(int i = 0; i < jumlah; i++){
         printf("%d. %s | Blok %s | Plat %s | Masuk %s | Keluar %s | Status %s\n",
-        i+1,daftar[i].nama, daftar[i].blokTujuan, daftar[i].plat, daftar[i].jamMasuk, daftar[i].jamKeluar, daftar[i].status == 0? "Di dalam" : "Sudah Keluar");
+        i+1,daftar[i].nama, daftar[i].blokTujuan, daftar[i].plat, daftar[i].jamMasuk, daftar[i].jamKeluar, daftar[i].status == 0? "Di dalam" : "Sudah keluar");
     }
 }
 
@@ -147,6 +147,39 @@ int ketemu = 0;
     if (ketemu == 0) printf("Data tidak ditemukan.\n");
 }
 
+void tampilkanRekap() {
+    if(jumlah == 0) {
+        printf("Belum ada data tamu.\n");
+        return;
+    }
+    int diDalam = 0;
+    int sudahKeluar = 0;
+
+    for (int i = 0; i < jumlah; i++) {
+        if(daftar[i].status == 0) {
+            diDalam++;
+        }else {
+            sudahKeluar++;
+        }
+    }
+
+    printf("\n=== REKAP TAMU ===\n");
+    printf("Total tamu     : %d\n", jumlah);
+    printf("Masih di dalam : %d\n", diDalam);
+    printf("Sudah keluar   : %d\n", sudahKeluar);
+
+    printf("\nTamu yang masih di dalam:\n");
+    if(diDalam == 0) {
+        printf("- Tidak ada.\n");
+    }else {
+        for (int i = 0; i < jumlah; i++) {
+            if(daftar[i].status == 0) {
+                printf("- %s | Blok %s | Masuk %s\n", daftar[i].nama, daftar[i].blokTujuan, daftar[i].jamMasuk);
+            }
+        }
+    }
+}
+
 int main () {
     tambahTamu("Budi", "A12", "B 1234 CD", "2026-12-04 08:30:15");
     tambahTamu("Sari", "C03", "-", "2026-12-04 09:10:00");
@@ -156,7 +189,7 @@ int main () {
 
     do
     {
-        printf ("\n1. Tampilkan Tamu\n2. Tambah Tamu\n3. Catat Jam Keluar\n4. Urutkan\n5. Cari Tamu\n0. Keluar\nPilih: ");
+        printf ("\n1. Tampilkan Tamu\n2. Tambah Tamu\n3. Catat Jam Keluar\n4. Urutkan\n5. Cari Tamu\n6. Rekap\n0. Keluar\nPilih: ");
         if (fgets(buf, sizeof(buf),  stdin) == NULL) break;
         pilihan = -1;
         sscanf(buf, "%d", &pilihan);
@@ -167,6 +200,7 @@ int main () {
             case 3: catatKeluar(); break;
             case 4: urutkanTamu(); break;
             case 5: cariTamu(); break;
+            case 6: tampilkanRekap(); break;
             case 0: printf("Selesai.\n"); break;
             default: printf("Pilihan tidak valid.\n");
         }
