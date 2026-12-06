@@ -187,6 +187,31 @@ void tampilkanRekap() {
     }
 }
 
+void hapusTamu() {
+    if(jumlah == 0) {
+        printf("Belum ada data tamu.\n");
+        return;
+    }
+    tampilkanTamu();
+    int nomor = bacaAngka("Nomor tamu yang dihapus: ");
+
+    if(nomor < 1 || nomor > jumlah) {
+        printf("Nomor tidak valid.\n");
+        return;
+    }
+    char yakin[10];
+    bacaTeks("Yakin hapus? (y/n): ", yakin, sizeof(yakin));
+    if (yakin[0] != 'y' && yakin[0] != 'Y') {
+        printf("Dibatalkan.\n");
+        return;
+    }
+    for (int i = nomor -1; i < jumlah - 1; i++) {
+        daftar[i] = daftar[i + 1];
+    }
+    jumlah--;
+    printf("Data tamu berhasil dihapus.\n");
+}
+
 int main () {
     tambahTamu("Budi", "A12", "B 1234 CD", "2026-12-04 08:30:15");
     tambahTamu("Sari", "C03", "-", "2026-12-04 09:10:00");
@@ -196,7 +221,7 @@ int main () {
 
     do
     {
-        printf ("\n1. Tampilkan Tamu\n2. Tambah Tamu\n3. Catat Jam Keluar\n4. Urutkan\n5. Cari Tamu\n6. Rekap\n0. Keluar\nPilih: ");
+        printf ("\n1. Tampilkan Tamu\n2. Tambah Tamu\n3. Catat Jam Keluar\n4. Urutkan\n5. Cari Tamu\n6. Rekap\n7. Hapus Tamu\n0. Keluar\nPilih: ");
         if (fgets(buf, sizeof(buf),  stdin) == NULL) break;
         pilihan = -1;
         sscanf(buf, "%d", &pilihan);
@@ -208,6 +233,7 @@ int main () {
             case 4: urutkanTamu(); break;
             case 5: cariTamu(); break;
             case 6: tampilkanRekap(); break;
+            case 7: hapusTamu(); break;
             case 0: printf("Selesai.\n"); break;
             default: printf("Pilihan tidak valid.\n");
         }
