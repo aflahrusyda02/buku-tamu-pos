@@ -48,6 +48,31 @@ void tampilkanTamu() {
     }
 }
 
+void bacaTeks(char *pertanyaan, char *tujuan, int ukuran) {
+    do {
+        printf("%s", pertanyaan);
+        fgets(tujuan, ukuran, stdin);
+        if (strchr(tujuan, '\n') == NULL) {
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
+        }
+        tujuan[strcspn(tujuan, "\n")] = '\0';
+        if (strlen(tujuan) == 0) printf("Tidak boleh kosong.\n");
+    }while (strlen(tujuan) == 0);   
+}
+
+void inputTamu() {
+    char nama[20], blok [8], plat [11], jam [20];
+
+    bacaTeks("Nama: ", nama, sizeof(nama));
+    bacaTeks("Blok tujuan (contoh A12): ", blok, sizeof(blok));
+    bacaTeks("Plat (isi - kalau tidak ada): ", plat, sizeof(plat));
+    bacaTeks("Jam masuk (2026-12-06 12:00:00): ", jam, sizeof(jam));
+
+    tambahTamu(nama, blok, plat, jam);
+    printf("Tamu berhasil ditambah.\n");
+}
+
 int main () {
     tambahTamu("Budi", "A12", "B 1234 CD", "2026-12-04 08:30:15");
     tambahTamu("Sari", "C03", "-", "2026-12-04 09:10:00");
@@ -57,13 +82,14 @@ int main () {
 
     do
     {
-        printf ("\n1. Tampilkan Tamu\n0. Keluar\nPilih: ");
+        printf ("\n1. Tampilkan Tamu\n2. Tambah Tamu\n0. Keluar\nPilih: ");
         if (fgets(buf, sizeof(buf),  stdin) == NULL) break;
         pilihan = -1;
         sscanf(buf, "%d", &pilihan);
 
         switch (pilihan){
             case 1: tampilkanTamu(); break;
+            case 2: inputTamu(); break;
             case 0: printf("Selesai.\n"); break;
             default: printf("Pilihan tidak valid.\n");
         }
