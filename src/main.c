@@ -7,6 +7,8 @@ typedef struct {
     char blokTujuan[8];
     char plat[11];
     char jamMasuk[20];
+    char jamKeluar[20];
+    int status;
 } Tamu;
 
 Tamu *daftar = NULL;
@@ -19,7 +21,7 @@ int siapkanSlot() {
     int baru = (kapasitas == 0) ? 4 : kapasitas * 2;
     Tamu *tmp = realloc(daftar, baru * sizeof(Tamu));
     if(tmp == NULL) {
-        printf("Meemori habis, tamu tidak bisa ditambah.\n");
+        printf("Memori habis, tamu tidak bisa ditambah.\n");
         return 0;
     }
     daftar = tmp;
@@ -34,6 +36,8 @@ void tambahTamu(char *nama, char *blok, char *plat, char *jam) {
     strcpy(daftar[jumlah].blokTujuan, blok);
     strcpy(daftar[jumlah].plat, plat);
     strcpy(daftar[jumlah].jamMasuk, jam);
+    strcpy(daftar[jumlah].jamKeluar, "-");
+    daftar[jumlah].status = 0;
     jumlah++;
 }
 
@@ -43,8 +47,8 @@ void tampilkanTamu() {
         printf("Belum ada data tamu.\n");
         return;
     }for(int i = 0; i < jumlah; i++){
-        printf("%d. %s | Blok %s | Plat %s | Masuk %s\n",
-        i+1,daftar[i].nama, daftar[i].blokTujuan, daftar[i].plat, daftar[i].jamMasuk);
+        printf("%d. %s | Blok %s | Plat %s | Masuk %s | Keluar %s | Status %s\n",
+        i+1,daftar[i].nama, daftar[i].blokTujuan, daftar[i].plat, daftar[i].jamMasuk, daftar[i].jamKeluar, daftar[i].status == 0? "Di dalam" : "Sudah Keluar");
     }
 }
 
@@ -73,6 +77,37 @@ void inputTamu() {
     printf("Tamu berhasil ditambah.\n");
 }
 
+int bacaAngka(char *pertanyaan) {
+    char buf[20];
+    int n = -1;
+    printf("%s", pertanyaan);
+    if (fgets(buf, sizeof(buf), stdin) == NULL) return -1;
+    sscanf(buf, "%d", &n);
+    return n;
+}
+
+void catatKeluar() {
+    if (jumlah == 0) {
+    printf("Belum ada data tamu.\n");
+    return;
+    }
+    tampilkanTamu();
+    int nomor = bacaAngka("Nomor tamu yang keluar: ");
+
+    if (nomor < 1 || nomor > jumlah) {
+        printf("Nomor tidak valid.\n");
+        return;
+    }
+    if (daftar[nomor - 1].status == 1) {
+        printf("Tamu ini sudah keluar.\n");
+        return;
+    }
+    bacaTeks("Jam keluar (2026-12-06 15:00:00): ", daftar[nomor -1].jamKeluar, sizeof(daftar[nomor -1].jamKeluar));
+    daftar[nomor - 1].status = 1;
+
+    printf("Jam keluar tercatat.\n");
+}
+
 int main () {
     tambahTamu("Budi", "A12", "B 1234 CD", "2026-12-04 08:30:15");
     tambahTamu("Sari", "C03", "-", "2026-12-04 09:10:00");
@@ -82,7 +117,7 @@ int main () {
 
     do
     {
-        printf ("\n1. Tampilkan Tamu\n2. Tambah Tamu\n0. Keluar\nPilih: ");
+        printf ("\n1. Tampilkan Tamu\n2. Tambah Tamu\n3. Catat Jam Keluar\n0. Keluar\nPilih: ");
         if (fgets(buf, sizeof(buf),  stdin) == NULL) break;
         pilihan = -1;
         sscanf(buf, "%d", &pilihan);
@@ -90,6 +125,7 @@ int main () {
         switch (pilihan){
             case 1: tampilkanTamu(); break;
             case 2: inputTamu(); break;
+            case 3: catatKeluar(); break;
             case 0: printf("Selesai.\n"); break;
             default: printf("Pilihan tidak valid.\n");
         }
