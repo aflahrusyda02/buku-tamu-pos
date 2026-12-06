@@ -4,19 +4,19 @@
 
 typedef struct {
     char nama[20];
-    char blokTujuan{8};
-    char plat{11};
+    char blokTujuan[8];
+    char plat[11];
     char jamMasuk[5];
 } Tamu;
 
-Tamu *daftar == NULL;
+Tamu *daftar = NULL;
 int jumlah = 0;
 int kapasitas = 0;
 
 int siapkanSlot() {
     if(jumlah < kapasitas) return 1;
 
-    int baru = (kapasitor == 0) ? 4 : kapasitas * 2;
+    int baru = (kapasitas == 0) ? 4 : kapasitas * 2;
     Tamu *tmp = realloc(daftar, baru * sizeof(Tamu));
     if(tmp == NULL) {
         printf("Meemori habis, tamu tidak bisa ditambah.\n");
@@ -41,10 +41,10 @@ int main () {
     tambahTamu("Budi", "A12", "B 1234 CD", "2026-12-04 08:30:15");
     tambahTamu("Sari", "C03", "-", "2026-12-04 09:10:00");
 
-    PRINTF("=== DAFTAR TAMU (%d tamu, kapasitas %d)===\n", jumlah, kapasitas);
+    printf("=== DAFTAR TAMU (%d tamu, kapasitas %d)===\n", jumlah, kapasitas);
     for(int i = 0; i < jumlah; i++) {
-        printf("%d. %s | Blok %s | Masuk %s\n"
-                i + 1, daftar[i]. nama, daftar[i].blokTujuan,
+        printf("%d. %s | Blok %s | Plat %s | Masuk %s\n",
+                i + 1, daftar[i].nama, daftar[i].blokTujuan,
                 daftar[i].plat, daftar[i].jamMasuk);
     }
 
