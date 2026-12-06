@@ -108,6 +108,25 @@ void catatKeluar() {
     printf("Jam keluar tercatat.\n");
 }
 
+void urutkanTamu() {
+    if (jumlah == 0) {
+        printf("Belum ada data tamu.\n");
+        return;
+    }
+    for (int i = 0; i < jumlah - 1; i++){
+        for (int j = 0; j < jumlah - i - 1; j++){
+            if (strcmp(daftar[j].jamMasuk, daftar[j+1].jamMasuk) > 0) {
+                Tamu temp = daftar[j];
+                daftar[j] = daftar[j + 1];
+                daftar[j + 1] = temp;
+
+            }
+        }
+    }
+    printf("Data diurutkan berdasarkan jam masuk.\n");
+    tampilkanTamu();
+}
+
 int main () {
     tambahTamu("Budi", "A12", "B 1234 CD", "2026-12-04 08:30:15");
     tambahTamu("Sari", "C03", "-", "2026-12-04 09:10:00");
@@ -117,7 +136,7 @@ int main () {
 
     do
     {
-        printf ("\n1. Tampilkan Tamu\n2. Tambah Tamu\n3. Catat Jam Keluar\n0. Keluar\nPilih: ");
+        printf ("\n1. Tampilkan Tamu\n2. Tambah Tamu\n3. Catat Jam Keluar\n4. Urutkan\n0. Keluar\nPilih: ");
         if (fgets(buf, sizeof(buf),  stdin) == NULL) break;
         pilihan = -1;
         sscanf(buf, "%d", &pilihan);
@@ -126,6 +145,7 @@ int main () {
             case 1: tampilkanTamu(); break;
             case 2: inputTamu(); break;
             case 3: catatKeluar(); break;
+            case 4: urutkanTamu(); break;
             case 0: printf("Selesai.\n"); break;
             default: printf("Pilihan tidak valid.\n");
         }
