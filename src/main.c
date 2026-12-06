@@ -6,7 +6,7 @@ typedef struct {
     char nama[20];
     char blokTujuan[8];
     char plat[11];
-    char jamMasuk[5];
+    char jamMasuk[20];
 } Tamu;
 
 Tamu *daftar = NULL;
@@ -37,17 +37,38 @@ void tambahTamu(char *nama, char *blok, char *plat, char *jam) {
     jumlah++;
 }
 
+void tampilkanTamu() {
+    if (jumlah == 0)
+    {
+        printf("Belum ada data tamu.\n");
+        return;
+    }for(int i = 0; i < jumlah; i++){
+        printf("%d. %s | Blok %s | Plat %s | Masuk %s\n",
+        i+1,daftar[i].nama, daftar[i].blokTujuan, daftar[i].plat, daftar[i].jamMasuk);
+    }
+}
+
 int main () {
     tambahTamu("Budi", "A12", "B 1234 CD", "2026-12-04 08:30:15");
     tambahTamu("Sari", "C03", "-", "2026-12-04 09:10:00");
 
-    printf("=== DAFTAR TAMU (%d tamu, kapasitas %d)===\n", jumlah, kapasitas);
-    for(int i = 0; i < jumlah; i++) {
-        printf("%d. %s | Blok %s | Plat %s | Masuk %s\n",
-                i + 1, daftar[i].nama, daftar[i].blokTujuan,
-                daftar[i].plat, daftar[i].jamMasuk);
-    }
+    int pilihan;
+    char buf [10];
 
+    do
+    {
+        printf ("\n1. Tampilkan Tamu\n0. Keluar\nPilih: ");
+        if (fgets(buf, sizeof(buf),  stdin) == NULL) break;
+        pilihan = -1;
+        sscanf(buf, "%d", &pilihan);
+
+        switch (pilihan){
+            case 1: tampilkanTamu(); break;
+            case 0: printf("Selesai.\n"); break;
+            default: printf("Pilihan tidak valid.\n");
+        }
+    } while (pilihan != 0);
+    
     free(daftar);
     return 0;
 }
