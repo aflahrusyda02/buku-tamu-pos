@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 typedef struct {
     char nama[20];
@@ -65,13 +66,20 @@ void bacaTeks(char *pertanyaan, char *tujuan, int ukuran) {
     }while (strlen(tujuan) == 0);   
 }
 
+void waktuSekarang(char *hasil) {
+    time_t t = time(NULL);
+    struct tm *w = localtime(&t);
+    strftime(hasil, 20, "%Y-%m-%d %H:%M:%S", w);
+}
+
 void inputTamu() {
     char nama[20], blok [8], plat [11], jam [20];
 
     bacaTeks("Nama: ", nama, sizeof(nama));
     bacaTeks("Blok tujuan (contoh A12): ", blok, sizeof(blok));
     bacaTeks("Plat (isi - kalau tidak ada): ", plat, sizeof(plat));
-    bacaTeks("Jam masuk (2026-12-06 12:00:00): ", jam, sizeof(jam));
+    waktuSekarang(jam);
+    printf("Jam masuk tercatat otomatis: %s\n", jam);
 
     tambahTamu(nama, blok, plat, jam);
     printf("Tamu berhasil ditambah.\n");
@@ -102,10 +110,9 @@ void catatKeluar() {
         printf("Tamu ini sudah keluar.\n");
         return;
     }
-    bacaTeks("Jam keluar (2026-12-06 15:00:00): ", daftar[nomor -1].jamKeluar, sizeof(daftar[nomor -1].jamKeluar));
+    waktuSekarang(daftar[nomor - 1].jamKeluar);
     daftar[nomor - 1].status = 1;
-
-    printf("Jam keluar tercatat.\n");
+    printf("Jam keluar tercatat otomatis: %s\n", daftar[nomor -1].jamKeluar);
 }
 
 void urutkanTamu() {
