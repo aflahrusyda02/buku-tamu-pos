@@ -127,6 +127,26 @@ void urutkanTamu() {
     tampilkanTamu();
 }
 
+void cariTamu() {
+if(jumlah == 0) {
+    printf("Belum ada data tamu.\n");
+    return;
+}
+char kunci[20];
+bacaTeks("Nama yang dicari: ", kunci, sizeof(kunci));
+
+int ketemu = 0;
+    for(int i = 0; i < jumlah; i++) {
+        if(strcmp(daftar[i].nama, kunci) == 0) {
+            printf("%d. %s | Blok %s | Masuk %s | %s\n",
+                i + 1, daftar[i].nama, daftar[i].blokTujuan, daftar[i].jamMasuk,
+                daftar[i].status == 0 ? "Di dalam" : "Sudah keluar");
+            ketemu = 1;
+        }
+    }
+    if (ketemu == 0) printf("Data tidak ditemukan.\n");
+}
+
 int main () {
     tambahTamu("Budi", "A12", "B 1234 CD", "2026-12-04 08:30:15");
     tambahTamu("Sari", "C03", "-", "2026-12-04 09:10:00");
@@ -136,7 +156,7 @@ int main () {
 
     do
     {
-        printf ("\n1. Tampilkan Tamu\n2. Tambah Tamu\n3. Catat Jam Keluar\n4. Urutkan\n0. Keluar\nPilih: ");
+        printf ("\n1. Tampilkan Tamu\n2. Tambah Tamu\n3. Catat Jam Keluar\n4. Urutkan\n5. Cari Tamu\n0. Keluar\nPilih: ");
         if (fgets(buf, sizeof(buf),  stdin) == NULL) break;
         pilihan = -1;
         sscanf(buf, "%d", &pilihan);
@@ -146,6 +166,7 @@ int main () {
             case 2: inputTamu(); break;
             case 3: catatKeluar(); break;
             case 4: urutkanTamu(); break;
+            case 5: cariTamu(); break;
             case 0: printf("Selesai.\n"); break;
             default: printf("Pilihan tidak valid.\n");
         }
