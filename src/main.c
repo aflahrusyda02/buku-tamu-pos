@@ -89,6 +89,32 @@ void simpanData() {
     fclose(f);
 }
 
+void muatData() {
+    FILE *f = fopen(FILE_CSV, "r");
+    char baris[200];
+
+    if (f == NULL) return;
+    fgets(baris, sizeof(baris), f);
+
+    while (fgets(baris, sizeof(baris), f) != NULL) {
+        baris[strcspn(baris, "\r\n")] = '\0';
+
+        char *nama  = strtok(baris, ";");
+        char *blok  = strtok(NULL, ";");
+        char *plat  = strtok(NULL, ";");
+        char *masuk = strtok(NULL, ";");
+        char *keluar = strtok(NULL, ";");
+        char *status =strtok(NULL, ";");
+        if (nama && blok && plat && masuk && keluar && status) {
+            tambahTamu(nama, blok, plat, masuk);
+            strcpy(daftar[jumlah - 1].jamKeluar, keluar);
+            daftar[jumlah - 1].status = atoi(status);
+
+        }
+    }
+    fclose(f);
+}
+
 void inputTamu() {
     char nama[20], blok [8], plat [11], jam [20];
 
@@ -233,8 +259,14 @@ void hapusTamu() {
 }
 
 int main () {
-    tambahTamu("Budi", "A12", "B 1234 CD", "2026-12-04 08:30:15");
-    tambahTamu("Sari", "C03", "-", "2026-12-04 09:10:00");
+    muatData();
+    if (jumlah == 0) {
+        tambahTamu("Budi", "A12", "B 1234 CD", "2026-12-04 08:30:15");
+        tambahTamu("Sari", "C03", "-", "2026-12-04 09:10:00");
+        tambahTamu("Andi", "B07", "D 5678 EF", "2026-12-04 09:45:00");
+        tambahTamu("Dewi", "A05", "-", "2026-12-04 10:20:30");
+        tambahTamu("Rudi", "C11", "F 9012 GH", "2026-12-04 11:05:10");
+    }
 
     int pilihan;
     char buf [10];
