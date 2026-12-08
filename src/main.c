@@ -3,6 +3,8 @@
 #include <string.h>
 #include <time.h>
 
+#define FILE_CSV "data_tamu.csv"
+
 typedef struct {
     char nama[20];
     char blokTujuan[8];
@@ -72,6 +74,21 @@ void waktuSekarang(char *hasil) {
     strftime(hasil, 20, "%Y-%m-%d %H:%M:%S", w);
 }
 
+void simpanData() {
+    FILE *f = fopen(FILE_CSV, "w");
+    if (f == NULL) {
+        printf("Gagal menyimpan file.\n");
+        return;
+    }
+    fprintf(f, "Nama;Blok;Plat;Jam Masuk;Jam Keluar;Status\n");
+    for (int i =0; i < jumlah ; i++) {
+        fprintf(f, "%s;%s;%s;%s;%s;%d\n",
+                daftar[i].nama, daftar[i]. blokTujuan, daftar[i].plat,
+                daftar[i].jamMasuk, daftar[i].jamKeluar, daftar[i].status);
+    }
+    fclose(f);
+}
+
 void inputTamu() {
     char nama[20], blok [8], plat [11], jam [20];
 
@@ -82,6 +99,7 @@ void inputTamu() {
     printf("Jam masuk tercatat otomatis: %s\n", jam);
 
     tambahTamu(nama, blok, plat, jam);
+    simpanData();
     printf("Tamu berhasil ditambah.\n");
 }
 
@@ -112,6 +130,7 @@ void catatKeluar() {
     }
     waktuSekarang(daftar[nomor - 1].jamKeluar);
     daftar[nomor - 1].status = 1;
+    simpanData();
     printf("Jam keluar tercatat otomatis: %s\n", daftar[nomor -1].jamKeluar);
 }
 
@@ -209,6 +228,7 @@ void hapusTamu() {
         daftar[i] = daftar[i + 1];
     }
     jumlah--;
+    simpanData();
     printf("Data tamu berhasil dihapus.\n");
 }
 
