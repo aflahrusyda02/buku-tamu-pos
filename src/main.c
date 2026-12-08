@@ -4,7 +4,7 @@
 #include <time.h>
 
 #define FILE_CSV "data_tamu.csv"
-
+#define BATAS_JAM 24
 typedef struct {
     char nama[20];
     char blokTujuan[8];
@@ -44,6 +44,24 @@ void tambahTamu(char *nama, char *blok, char *plat, char *jam) {
     jumlah++;
 }
 
+time_t keDetik(char *teks) {
+    struct tm w;
+    memset(&w, 0, sizeof(w));
+    if (sscanf(teks, "%d-%d-%d %d:%d:%d", &w.tm_year, &w.tm_mon, &w.tm_mday,
+               &w.tm_hour, &w.tm_min, &w.tm_sec) != 6) return -1;
+    w.tm_year -= 1900;   /* tm_year dihitung sejak 1900 */
+    w.tm_mon -= 1;       /* tm_mon mulai dari 0 */
+    w.tm_isdst = -1;
+    return mktime(&w);
+}
+
+int lamaDiDalam(int i) {
+    if (daftar[i].status != 0) return -1;
+    time_t masuk = keDetik(daftar[i].jamMasuk);
+    if (masuk == -1) return -1;
+    return (int)(difftime(time(NULL), masuk) / 3600);
+}
+
 void tampilkanTamu() {
     if (jumlah == 0)
     {
@@ -51,8 +69,11 @@ void tampilkanTamu() {
         return;
     }for(int i = 0; i < jumlah; i++){
         printf("%d. %s | Blok %s | Plat %s | Masuk %s | Keluar %s | Status %s\n",
-        i+1,daftar[i].nama, daftar[i].blokTujuan, daftar[i].plat, daftar[i].jamMasuk, daftar[i].jamKeluar, daftar[i].status == 0? "Di dalam" : "Sudah keluar");
-    }
+            i+1,daftar[i].nama, daftar[i].blokTujuan, daftar[i].plat, daftar[i].jamMasuk, daftar[i].jamKeluar, daftar[i].status == 0? "Di dalam" : "Sudah keluar");
+        if (lamaDiDalam(i) >= BATAS_JAM) {
+            printf("   !!! PERINGATAN: sudah %d jam di dalam !!!\n", lamaDiDalam(i));
+        }
+    }  
 }
 
 void bacaTeks(char *pertanyaan, char *tujuan, int ukuran) {
