@@ -84,8 +84,23 @@ Jika file belum ada atau kosong, program mengisi 5 data contoh saat pertama dija
 - Nama dan blok tidak boleh mengandung tanda `;`.
 - Pencarian harus sama persis (huruf besar-kecil dibedakan).
 
+## Rancangan
+Lihat [rancangan.md](docs/rancangan.md).
+
+## Usulan Masalah
+Lihat [usulan-masalah.md](docs/usulan-masalah.md).
+
+## Catatan Proses
+Lihat [catatan-proses.md](docs/catatan-proses.md).
+
 ## Pengujian
 Lihat [pengujian.md](docs/pengujian.md).
 
 ## Penggunaan AI
 Lihat [penggunaan-ai.md](docs/penggunaan-ai.md).
+
+## Video
+https://drive.google.com/drive/folders/11_TUq0eQ_iYiGnbRmqr47dKtKUOv3Bja
+
+## Laporan
+Lihat [laporan.md](docs/laporan.md).
