@@ -186,17 +186,24 @@ void urutkanTamu() {
         printf("Belum ada data tamu.\n");
         return;
     }
-    for (int i = 0; i < jumlah - 1; i++){
-        for (int j = 0; j < jumlah - i - 1; j++){
-            if (strcmp(daftar[j].jamMasuk, daftar[j+1].jamMasuk) > 0) {
+    for (int i = 0; i < jumlah - 1; i++) {
+        for (int j = 0; j < jumlah - i - 1; j++) {
+            int tukar = 0;
+            if (daftar[j].status > daftar[j + 1].status) {
+                tukar = 1;
+            } else if (daftar[j].status == daftar[j + 1].status &&
+                       strcmp(daftar[j].jamMasuk, daftar[j + 1].jamMasuk) > 0) {
+                tukar = 1;
+            }
+            if (tukar) {
                 Tamu temp = daftar[j];
                 daftar[j] = daftar[j + 1];
                 daftar[j + 1] = temp;
-
             }
         }
     }
-    printf("Data diurutkan berdasarkan jam masuk.\n");
+    simpanData();
+    printf("Data diurutkan: yang masih di dalam dulu, lalu yang sudah keluar.\n");
     tampilkanTamu();
 }
 
