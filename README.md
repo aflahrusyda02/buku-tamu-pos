@@ -6,7 +6,11 @@ Nama : Aflah Rusyda Ardian
 Kelas : 3A MKB
 
 ## Ringkasan Masalah
--
+Konteks & Pengguna: Pos keamanan gerbang utama (one-gate system) di lingkungan perumahan/cluster dengan calon pengguna adalah petugas keamanan (satpam) yang berjaga mencatat keluar-masuknya pengunjung dan kendaraan.
+
+Permasalahan Utama: Pencatatan tamu saat ini masih dilakukan secara manual menggunakan buku tulis (logbook) dan penukaran kartu identitas (KTP/SIM). Cara manual ini menyulitkan petugas saat pergantian shift untuk mendeteksi tamu yang masih berada di dalam cluster melewati batas waktu 24 jam (overstay), memperlambat pencarian riwayat kunjungan berdasarkan nama tamu, serta membuat rekapitulasi harian (jumlah tamu aktif vs sudah keluar) harus dihitung secara manual.
+
+Bukti Tahap Empathize: Berdasarkan pengamatan langsung di gerbang cluster dan obrolan singkat dengan petugas keamanan pos, penumpukan catatan dan kesalahan pencatatan sering terjadi pada jam sibuk ketika banyak tamu maupun kurir masuk bersamaan, sehingga petugas kerepotan melacak siapa saja yang belum melapor keluar hingga pergantian hari.
 
 ## Calon pengguna
 Satpam cluster
