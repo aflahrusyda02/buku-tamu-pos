@@ -2,6 +2,18 @@
 
 Program C berbasis terminal untuk mencatat tamu yang masuk dan keluar cluster, dengan penyimpanan di file CSV.
 
+Nama : Aflah Rusyda Ardian
+Kelas : 3A MKB
+
+## Ringkasan Masalah
+-
+
+## Calon pengguna
+Satpam cluster
+
+## Solusi
+Sistem pencatatan tamu pos dengan detail nama, plat, tujuan, dan jam keluar-masuk tamu.
+
 ## Fitur
 - Tampilkan daftar tamu, dengan peringatan jika tamu di dalam lebih dari 24 jam
 - Tambah tamu (jam masuk tercatat otomatis)
